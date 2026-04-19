@@ -17,7 +17,7 @@ export class PasswordStrategy implements LoginStrategy<LoginCredentialsDTO> {
     if (user.password != password)
       throw new UnauthorizedException('Datos incorrectos');
     return {
-      data: { user },
+      data: { email: user.email },
       strategy: 'SESSION',
     };
   }
