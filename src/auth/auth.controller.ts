@@ -1,25 +1,19 @@
-import { Body, Controller, Inject, Post } from '@nestjs/common';
-import { AuthService } from './auth.service';
+import { Body, Controller, Post } from '@nestjs/common';
 import { LoginCredentialsDTO } from './login-credentials.dto';
-// import { IUserRepository } from './repository/interfaces/user-repository-interface';
-import { MemUserRepository } from './repository/mem-user-reposity';
-import { USER_REPOSITORY } from './repository/user-repository-token';
+import { AuthService } from './services/auth.service';
 
 @Controller('auth')
 export class AuthController {
-  constructor(
-    @Inject(USER_REPOSITORY) private readonly userRepository: MemUserRepository,
-  ) {}
-  //Authenticacion de usuario y contrasena
-  // Menos segura.
+  constructor(private readonly authService: AuthService<LoginCredentialsDTO>) {}
+
   @Post('/login')
   async login(@Body() loginCredentials: LoginCredentialsDTO): Promise<string> {
-    const { email, password } = loginCredentials;
-    const user = await this.userRepository.findOne(email);
-    console.log(user);
-    return 'Usuario Logeado';
+    await this.authService.authenticate(loginCredentials);
+    return 'usuario logeado';
   }
-  logout(): string {
+  @Post('/logout')
+  async logout(): Promise<string> {
+    await this.logout();
     return 'session ended';
   }
 }
