@@ -18,3 +18,15 @@ Pasos
   - -> Verify password is equal
 - > build sessionId. 
 - -> return session-cookie.
+
+## Separar la logica de login.
+Este paso surgio debido a que mi meta es poder authenticarme de cualquier manera.
+Por cokies de session
+Por tokens de autheticacion
+Por Oauth
+Por Biometriocos, etc...
+
+alguno de esos metodos pueden compartir maneres de realizar login (usuario y contrasena)
+y otros no, como por ejemplo los biometricos.
+
+por lo tanto requeri de desacoplar esa logica y crear diversas estrategias de login.
